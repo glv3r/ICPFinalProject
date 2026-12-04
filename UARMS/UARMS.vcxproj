@@ -176,6 +176,7 @@
     <ClCompile Include="data\AppDb.cpp" />
     <ClCompile Include="data\Database.cpp" />
     <ClCompile Include="LoginForm.cpp" />
+    <ClCompile Include="MainForm.cpp" />
     <ClCompile Include="models\AdminStaff.cpp" />
     <ClCompile Include="models\Faculty.cpp" />
     <ClCompile Include="models\Person.cpp" />
@@ -188,6 +189,9 @@
     <ClInclude Include="data\AppDb.h" />
     <ClInclude Include="data\Database.h" />
     <ClInclude Include="LoginForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="MainForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="models\AdminStaff.h" />
@@ -205,6 +209,9 @@
   <ItemGroup>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MyForm.resx">
       <DependentUpon>MyForm.h</DependentUpon>

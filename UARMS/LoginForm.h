@@ -3,6 +3,7 @@
 #include "models/UserAccount.h"
 #include "models/Session.h"
 #include "util/StringConvert.h"
+#include "MainForm.h"
 
 namespace UARMS {
 
@@ -83,8 +84,8 @@ namespace UARMS {
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 6));
-			this->label1->Location = System::Drawing::Point(31, 280);
+			this->label1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12));
+			this->label1->Location = System::Drawing::Point(31, 199);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(84, 21);
 			this->label1->TabIndex = 0;
@@ -93,8 +94,8 @@ namespace UARMS {
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 6));
-			this->label2->Location = System::Drawing::Point(31, 327);
+			this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12));
+			this->label2->Location = System::Drawing::Point(31, 256);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(79, 21);
 			this->label2->TabIndex = 1;
@@ -102,18 +103,18 @@ namespace UARMS {
 			// 
 			// txtUsername
 			// 
-			this->txtUsername->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 6));
-			this->txtUsername->Location = System::Drawing::Point(139, 280);
+			this->txtUsername->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12));
+			this->txtUsername->Location = System::Drawing::Point(139, 199);
 			this->txtUsername->Name = L"txtUsername";
-			this->txtUsername->Size = System::Drawing::Size(318, 26);
+			this->txtUsername->Size = System::Drawing::Size(318, 29);
 			this->txtUsername->TabIndex = 2;
 			// 
 			// txtPassword
 			// 
-			this->txtPassword->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 6));
-			this->txtPassword->Location = System::Drawing::Point(139, 327);
+			this->txtPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12));
+			this->txtPassword->Location = System::Drawing::Point(139, 256);
 			this->txtPassword->Name = L"txtPassword";
-			this->txtPassword->Size = System::Drawing::Size(318, 26);
+			this->txtPassword->Size = System::Drawing::Size(318, 29);
 			this->txtPassword->TabIndex = 3;
 			this->txtPassword->TextChanged += gcnew System::EventHandler(this, &LoginForm::txtPassword_TextChanged);
 			// 
@@ -124,27 +125,27 @@ namespace UARMS {
 			this->panel1->Controls->Add(this->label3);
 			this->panel1->Location = System::Drawing::Point(1, 2);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(1046, 230);
+			this->panel1->Size = System::Drawing::Size(523, 158);
 			this->panel1->TabIndex = 4;
 			// 
 			// label4
 			// 
 			this->label4->AutoSize = true;
-			this->label4->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
-			this->label4->Location = System::Drawing::Point(86, 118);
+			this->label4->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14));
+			this->label4->Location = System::Drawing::Point(88, 105);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(216, 37);
+			this->label4->Size = System::Drawing::Size(154, 25);
 			this->label4->TabIndex = 1;
 			this->label4->Text = L"Ashesi University";
 			// 
 			// label3
 			// 
 			this->label3->AutoSize = true;
-			this->label3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
+			this->label3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold));
 			this->label3->ImageAlign = System::Drawing::ContentAlignment::MiddleLeft;
 			this->label3->Location = System::Drawing::Point(86, 30);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(384, 74);
+			this->label3->Size = System::Drawing::Size(341, 64);
 			this->label3->TabIndex = 0;
 			this->label3->Text = L"University Academic Record \r\nManagement System";
 			this->label3->Click += gcnew System::EventHandler(this, &LoginForm::label3_Click);
@@ -152,18 +153,18 @@ namespace UARMS {
 			// checkBox1
 			// 
 			this->checkBox1->AutoSize = true;
-			this->checkBox1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 6));
-			this->checkBox1->Location = System::Drawing::Point(139, 365);
+			this->checkBox1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12));
+			this->checkBox1->Location = System::Drawing::Point(139, 307);
 			this->checkBox1->Name = L"checkBox1";
-			this->checkBox1->Size = System::Drawing::Size(152, 27);
+			this->checkBox1->Size = System::Drawing::Size(139, 25);
 			this->checkBox1->TabIndex = 5;
 			this->checkBox1->Text = L"Show password";
 			this->checkBox1->UseVisualStyleBackColor = true;
 			// 
 			// btnSignIn
 			// 
-			this->btnSignIn->Font = (gcnew System::Drawing::Font(L"Segoe UI", 6));
-			this->btnSignIn->Location = System::Drawing::Point(229, 411);
+			this->btnSignIn->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12));
+			this->btnSignIn->Location = System::Drawing::Point(228, 364);
 			this->btnSignIn->Name = L"btnSignIn";
 			this->btnSignIn->Size = System::Drawing::Size(110, 45);
 			this->btnSignIn->TabIndex = 6;
@@ -174,8 +175,8 @@ namespace UARMS {
 			// btnCancel
 			// 
 			this->btnCancel->DialogResult = System::Windows::Forms::DialogResult::Cancel;
-			this->btnCancel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 6));
-			this->btnCancel->Location = System::Drawing::Point(358, 409);
+			this->btnCancel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12));
+			this->btnCancel->Location = System::Drawing::Point(358, 363);
 			this->btnCancel->Name = L"btnCancel";
 			this->btnCancel->Size = System::Drawing::Size(99, 47);
 			this->btnCancel->TabIndex = 7;
@@ -190,7 +191,7 @@ namespace UARMS {
 			this->lblError->ForeColor = System::Drawing::Color::Red;
 			this->lblError->Location = System::Drawing::Point(297, 475);
 			this->lblError->Name = L"lblError";
-			this->lblError->Size = System::Drawing::Size(0, 30);
+			this->lblError->Size = System::Drawing::Size(0, 13);
 			this->lblError->TabIndex = 8;
 			// 
 			// LoginForm
@@ -199,7 +200,7 @@ namespace UARMS {
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->CancelButton = this->btnCancel;
-			this->ClientSize = System::Drawing::Size(524, 606);
+			this->ClientSize = System::Drawing::Size(524, 453);
 			this->Controls->Add(this->lblError);
 			this->Controls->Add(this->btnCancel);
 			this->Controls->Add(this->btnSignIn);
@@ -213,7 +214,7 @@ namespace UARMS {
 			this->MaximizeBox = false;
 			this->Name = L"LoginForm";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
-			this->Text = L"LoginForm";
+			this->Text = L"Sign In - UARMS";
 			this->panel1->ResumeLayout(false);
 			this->panel1->PerformLayout();
 			this->ResumeLayout(false);
@@ -234,8 +235,16 @@ private: System::Void btnSignIn_Click(System::Object^ sender, System::EventArgs^
 		}
 		Session::current() = account;
 		// For now just confirm it worked. Next step: open the main window for this role.
-		MessageBox::Show(toManaged("Signed in as " + account.getUsername() + " (" + account.getRole() + ")"),
-			"UARMS", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		this->Hide();
+		MainForm^ main = gcnew MainForm();
+		main->ShowDialog();                 // waits here until the main window closes
+		if (Session::isSignedIn()) {
+			this->Close();                  // they chose Exit: quit the app
+		}
+		else {
+			txtPassword->Clear();           // they chose Sign Out: back to sign-in
+			this->Show();
+		}
 	}
 	catch (const std::exception& ex) {
 		MessageBox::Show(toManaged(ex.what()), "Database error",
