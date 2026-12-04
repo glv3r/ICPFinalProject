@@ -1,0 +1,46 @@
+// AdminStaff.h
+// An administrator IS A Person. Admins manage student records and record fee payments.
+
+#pragma once
+#include "Person.h"
+#include "Student.h"
+
+class AdminStaff : public Person {
+public:
+    AdminStaff() = default;
+
+    std::string displayProfile() const override;
+    std::string getRole() const override { return "ADMIN"; }
+
+    // Managing students. Each throws std::invalid_argument with a clear message
+    // when something is wrong (missing field, programme not found, has enrolments...).
+    bool addStudent(Student& student);                 // also creates the student's login
+    bool updateStudent(const Student& student);
+    bool deleteStudent(const std::string& studentId);  // also deletes the student's login
+
+    // Written later, together with the Fee class
+    bool recordPayment(int feeId, double amount);
+
+    // Loading
+    static bool findByPersonId(int personId, AdminStaff& result);   // used after login
+
+    // Getters
+    std::string getStaffId() const { return staffId; }
+    std::string getPosition() const { return position; }
+    std::string getOffice() const { return office; }
+    std::string getHireDate() const { return hireDate; }
+
+    // Setters
+    void setStaffId(const std::string& value) { staffId = value; }
+    void setPosition(const std::string& value) { position = value; }
+    void setOffice(const std::string& value) { office = value; }
+    void setHireDate(const std::string& value) { hireDate = value; }
+
+private:
+    std::string staffId;
+    std::string position;
+    std::string office;
+    std::string hireDate;
+
+    static void checkStudentFields(const Student& student);   // shared by add and update
+};

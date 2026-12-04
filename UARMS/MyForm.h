@@ -1,6 +1,7 @@
 #pragma once
 #include "data/Database.h"
 #include "util/StringConvert.h"
+#include "models/Student.h"
 
 namespace UARMS {
 
@@ -85,13 +86,22 @@ namespace UARMS {
 	private: System::Void grid_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
 	}
 	private: System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e) {
-		grid->Columns->Add("id", "ID");
-		grid->Columns->Add("msg", "Message");
+		grid->Columns->Clear();
+		grid->Columns->Add("id", "Student ID");
+		grid->Columns->Add("name", "Name");
+		grid->Columns->Add("year", "Year Group");
+		grid->Columns->Add("status", "Status");
 		try {
-			Database db("localhost", "root", "", "uarms_test");
-			std::vector<Row> rows = db.query("SELECT id, msg FROM ping");
-			for (const Row& r : rows) {
-				grid->Rows->Add(toManaged(r[0]), toManaged(r[1]));
+			std::vector<Student> students = Student::findAll();
+			for (const Student& s : students) {
+				grid->Rows->Add(toManaged(s.getStudentId()), toManaged(s.getFullName()),
+					toManaged(std::to_string(s.getYearGroup())), toManaged(s.getStatus()));
+			}
+
+			// Polymorphism test: a Person* pointing at a Student calls Student's getRole()
+			if (!students.empty()) {
+				Person* p = &students[0];
+				this->Text = toManaged(p->getRole() + " - " + p->getFullName());
 			}
 		}
 		catch (const std::exception& ex) {

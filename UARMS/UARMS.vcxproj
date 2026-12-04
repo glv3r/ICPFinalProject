@@ -173,17 +173,39 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="data\AppDb.cpp" />
     <ClCompile Include="data\Database.cpp" />
+    <ClCompile Include="LoginForm.cpp" />
+    <ClCompile Include="models\AdminStaff.cpp" />
+    <ClCompile Include="models\Faculty.cpp" />
+    <ClCompile Include="models\Person.cpp" />
+    <ClCompile Include="models\Session.cpp" />
+    <ClCompile Include="models\Student.cpp" />
+    <ClCompile Include="models\UserAccount.cpp" />
     <ClCompile Include="MyForm.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="data\AppDb.h" />
     <ClInclude Include="data\Database.h" />
+    <ClInclude Include="LoginForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="models\AdminStaff.h" />
+    <ClInclude Include="models\Faculty.h" />
+    <ClInclude Include="models\Person.h" />
+    <ClInclude Include="models\Session.h" />
+    <ClInclude Include="models\Student.h" />
+    <ClInclude Include="models\UserAccount.h" />
     <ClInclude Include="MyForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="util\StringConvert.h" />
+    <ClInclude Include="util\TextUtil.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="LoginForm.resx">
+      <DependentUpon>LoginForm.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="MyForm.resx">
       <DependentUpon>MyForm.h</DependentUpon>
     </EmbeddedResource>
