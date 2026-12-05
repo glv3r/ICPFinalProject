@@ -2,6 +2,7 @@
 
 #include "AdminStaff.h"
 #include "UserAccount.h"
+#include "Fee.h"
 #include "../data/AppDb.h"
 #include <sstream>
 #include <stdexcept>
@@ -15,9 +16,9 @@ bool AdminStaff::findByPersonId(int personId, AdminStaff& result) {
     if (rows.empty()) return false;
 
     result.loadPersonColumns(rows[0]);   // columns 0-8
-    result.staffId  = rows[0][9];
+    result.staffId = rows[0][9];
     result.position = rows[0][10];
-    result.office   = rows[0][11];
+    result.office = rows[0][11];
     result.hireDate = rows[0][12];
     return true;
 }
@@ -25,10 +26,10 @@ bool AdminStaff::findByPersonId(int personId, AdminStaff& result) {
 std::string AdminStaff::displayProfile() const {
     std::ostringstream text;
     text << "Administrator: " << getFullName() << "\n"
-         << "Staff ID: " << staffId << "\n"
-         << "Position: " << position << "\n"
-         << "Office: " << office << "\n"
-         << "Email: " << email;
+        << "Staff ID: " << staffId << "\n"
+        << "Position: " << position << "\n"
+        << "Office: " << office << "\n"
+        << "Email: " << email;
     return text.str();
 }
 
@@ -85,14 +86,14 @@ bool AdminStaff::deleteStudent(const std::string& studentId) {
     }
 
     // Order matters: the student row first. MySQL refuses this if the student
-    // has enrolment records (ON DELETE RESTRICT), so nothing else is touched.
+    // has enrolment or fee records, so nothing else is touched.
     try {
         student.deleteStudentRow();
     }
     catch (const std::exception& ex) {
         if (std::string(ex.what()).find("foreign key") != std::string::npos) {
             throw std::invalid_argument(student.getFullName() +
-                " cannot be deleted because they have course enrolment records. "
+                " cannot be deleted because they have course or fee records. "
                 "Change their status to Withdrawn instead.");
         }
         throw;
@@ -103,7 +104,10 @@ bool AdminStaff::deleteStudent(const std::string& studentId) {
     return true;
 }
 
-// TODO: written with the Fee class.
 bool AdminStaff::recordPayment(int feeId, double amount) {
-    return false;
+    Fee fee;
+    if (!Fee::findById(feeId, fee))
+        throw std::invalid_argument("Fee record not found.");
+    fee.addPayment(amount);   // checks the amount and saves it
+    return true;
 }

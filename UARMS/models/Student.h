@@ -13,7 +13,10 @@ public:
     std::string displayProfile() const override;
     std::string getRole() const override { return "STUDENT"; }
 
-    // Written later, together with the Course and Enrollment classes
+    // Registration for the CURRENT semester (set in util/AppConfig.h).
+    // checkCanRegister returns "" if allowed, otherwise the reason (for the Eligibility column).
+    std::string checkCanRegister(const std::string& courseCode) const;
+    // These throw std::invalid_argument with the reason when not allowed.
     bool registerCourse(const std::string& courseCode);
     bool dropCourse(const std::string& courseCode);
 
@@ -21,6 +24,8 @@ public:
     static std::vector<Student> findAll();
     static bool findById(const std::string& studentId, Student& result);   // false if not found
     static bool findByPersonId(int personId, Student& result);             // used after login
+    static std::vector<Student> findByCourse(const std::string& courseCode,
+        int semester, const std::string& academicYear);
     static bool exists(const std::string& studentId);
     static std::string generateId(int yearGroup);   // e.g. "00042027"
 

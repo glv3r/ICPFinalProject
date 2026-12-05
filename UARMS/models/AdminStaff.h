@@ -18,7 +18,7 @@ public:
     bool updateStudent(const Student& student);
     bool deleteStudent(const std::string& studentId);  // also deletes the student's login
 
-    // Written later, together with the Fee class
+    // Adds a payment to a fee record. Throws std::invalid_argument if the amount is wrong.
     bool recordPayment(int feeId, double amount);
 
     // Loading

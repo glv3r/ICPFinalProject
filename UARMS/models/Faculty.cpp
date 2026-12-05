@@ -1,27 +1,31 @@
 // Faculty.cpp
 
 #include "Faculty.h"
+#include "Course.h"
+#include "Enrollment.h"
 #include "../data/AppDb.h"
+#include "../util/AppConfig.h"
 #include "../util/TextUtil.h"
 #include <sstream>
+#include <stdexcept>
 
 // `rank` has backticks because RANK is a reserved word in newer MySQL versions.
 std::string Faculty::selectSql() {
     return "SELECT " + personColumns() + ", "
-           "f.staff_id, f.department_id, f.`rank`, f.highest_qualification, "
-           "f.specialization, DATE_FORMAT(f.hire_date, '%Y-%m-%d') "
-           "FROM faculty f JOIN person p ON p.person_id = f.person_id ";
+        "f.staff_id, f.department_id, f.`rank`, f.highest_qualification, "
+        "f.specialization, DATE_FORMAT(f.hire_date, '%Y-%m-%d') "
+        "FROM faculty f JOIN person p ON p.person_id = f.person_id ";
 }
 
 Faculty Faculty::fromRow(const Row& row) {
     Faculty f;
     f.loadPersonColumns(row);          // columns 0-8
-    f.staffId              = row[9];
-    f.departmentId         = toInt(row[10]);
-    f.rank                 = row[11];
+    f.staffId = row[9];
+    f.departmentId = toInt(row[10]);
+    f.rank = row[11];
     f.highestQualification = row[12];
-    f.specialization       = row[13];
-    f.hireDate             = row[14];
+    f.specialization = row[13];
+    f.hireDate = row[14];
     return f;
 }
 
@@ -33,15 +37,15 @@ std::vector<Faculty> Faculty::findAll() {
     return list;
 }
 
-bool Faculty::findById(const std::string& staffId, Faculty& result) {
-    std::vector<Row> rows = appDb().query(selectSql() + "WHERE f.staff_id = ?", { staffId });
+bool Faculty::findById(const std::string& id, Faculty& result) {
+    std::vector<Row> rows = appDb().query(selectSql() + "WHERE f.staff_id = ?", { id });
     if (rows.empty()) return false;
     result = fromRow(rows[0]);
     return true;
 }
 
-bool Faculty::findByPersonId(int personId, Faculty& result) {
-    std::vector<Row> rows = appDb().query(selectSql() + "WHERE f.person_id = ?", { std::to_string(personId) });
+bool Faculty::findByPersonId(int id, Faculty& result) {
+    std::vector<Row> rows = appDb().query(selectSql() + "WHERE f.person_id = ?", { std::to_string(id) });
     if (rows.empty()) return false;
     result = fromRow(rows[0]);
     return true;
@@ -69,20 +73,35 @@ void Faculty::deleteFacultyRow() const {
 std::string Faculty::displayProfile() const {
     std::ostringstream text;
     text << "Lecturer: " << getFullName() << "\n"
-         << "Staff ID: " << staffId << "\n"
-         << "Rank: " << rank << "\n"
-         << "Qualification: " << highestQualification << "\n"
-         << "Specialization: " << specialization << "\n"
-         << "Email: " << email;
+        << "Staff ID: " << staffId << "\n"
+        << "Rank: " << rank << "\n"
+        << "Qualification: " << highestQualification << "\n"
+        << "Specialization: " << specialization << "\n"
+        << "Email: " << email;
     return text.str();
 }
 
-// TODO: written with the Course and Enrollment classes.
-std::vector<Student> Faculty::viewClassList(const std::string& courseCode) const {
-    return {};
+// Security rule from the briefing: lecturers only see and grade their own courses.
+void Faculty::checkTeaches(const std::string& courseCode) const {
+    Course course;
+    if (!Course::findById(courseCode, course))
+        throw std::invalid_argument("No course with code " + courseCode + ".");
+    if (course.getLecturerId() != staffId)
+        throw std::invalid_argument("You do not teach " + courseCode + ".");
 }
 
-// TODO: written with the Enrollment class.
+std::vector<Student> Faculty::viewClassList(const std::string& courseCode) const {
+    checkTeaches(courseCode);
+    return Student::findByCourse(courseCode, AppConfig::CURRENT_SEMESTER, AppConfig::CURRENT_ACADEMIC_YEAR);
+}
+
 bool Faculty::assignGrade(int enrollmentId, double score) {
-    return false;
+    Enrollment enrollment;
+    if (!Enrollment::findById(enrollmentId, enrollment))
+        throw std::invalid_argument("Enrollment record not found.");
+    checkTeaches(enrollment.getCourseCode());
+
+    enrollment.setScore(score);   // checks 0-100 and works out the letter grade
+    enrollment.saveGrade();
+    return true;
 }

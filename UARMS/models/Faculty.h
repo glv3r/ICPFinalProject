@@ -13,8 +13,12 @@ public:
     std::string displayProfile() const override;
     std::string getRole() const override { return "FACULTY"; }
 
-    // Written later, together with the Course and Enrollment classes
+    // Students in one of THIS lecturer's courses, current semester.
+    // Throws std::invalid_argument if they don't teach that course.
     std::vector<Student> viewClassList(const std::string& courseCode) const;
+
+    // Saves a score (0-100) and its letter grade. Only for courses this lecturer teaches.
+    // Throws std::invalid_argument with the reason when not allowed.
     bool assignGrade(int enrollmentId, double score);
 
     // Loading
@@ -51,6 +55,7 @@ private:
     std::string specialization;
     std::string hireDate;
 
+    void checkTeaches(const std::string& courseCode) const;
     static std::string selectSql();
     static Faculty fromRow(const Row& row);
 };

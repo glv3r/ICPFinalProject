@@ -1,6 +1,9 @@
 #pragma once
 #include "models/Session.h"
 #include "util/StringConvert.h"
+#include "models/ReportGenerator.h"
+#include "util/TextUtil.h"
+#include "StudentsPage.h"
 
 namespace UARMS {
 
@@ -282,8 +285,17 @@ namespace UARMS {
 				return;
 			}
 
+			if (key->Equals("transcript")) {
+				ReportGenerator reports;
+				MessageBox::Show(toManaged("Adwoa's CGPA: " + formatNumber(reports.computeCGPA("90412029"), 2) +
+					"\nKwame can register for CS 222? " + Student().checkCanRegister("CS 222")));
+			}
+
 			// Finished screens get plugged in here, one line each, e.g.:
-			// if (key->Equals("students")) { addPage(gcnew StudentsPage()); return; }
+			if (key->Equals("students")) { 
+				addPage(gcnew StudentsPage()); 
+				return; 
+			}
 
 			Label^ soon = gcnew Label();
 			soon->Text = title + ": coming soon";

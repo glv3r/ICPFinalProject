@@ -178,12 +178,20 @@
     <ClCompile Include="LoginForm.cpp" />
     <ClCompile Include="MainForm.cpp" />
     <ClCompile Include="models\AdminStaff.cpp" />
+    <ClCompile Include="models\Course.cpp" />
+    <ClCompile Include="models\Department.cpp" />
+    <ClCompile Include="models\Enrollment.cpp" />
     <ClCompile Include="models\Faculty.cpp" />
+    <ClCompile Include="models\Fee.cpp" />
     <ClCompile Include="models\Person.cpp" />
+    <ClCompile Include="models\Programme.cpp" />
+    <ClCompile Include="models\ReportGenerator.cpp" />
     <ClCompile Include="models\Session.cpp" />
     <ClCompile Include="models\Student.cpp" />
     <ClCompile Include="models\UserAccount.cpp" />
     <ClCompile Include="MyForm.cpp" />
+    <ClCompile Include="StudentDialog.cpp" />
+    <ClCompile Include="StudentsPage.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="data\AppDb.h" />
@@ -195,14 +203,27 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="models\AdminStaff.h" />
+    <ClInclude Include="models\Course.h" />
+    <ClInclude Include="models\Department.h" />
+    <ClInclude Include="models\Enrollment.h" />
     <ClInclude Include="models\Faculty.h" />
+    <ClInclude Include="models\Fee.h" />
     <ClInclude Include="models\Person.h" />
+    <ClInclude Include="models\Programme.h" />
+    <ClInclude Include="models\ReportGenerator.h" />
     <ClInclude Include="models\Session.h" />
     <ClInclude Include="models\Student.h" />
     <ClInclude Include="models\UserAccount.h" />
     <ClInclude Include="MyForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="StudentDialog.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="StudentsPage.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="util\AppConfig.h" />
     <ClInclude Include="util\StringConvert.h" />
     <ClInclude Include="util\TextUtil.h" />
   </ItemGroup>
@@ -215,6 +236,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MyForm.resx">
       <DependentUpon>MyForm.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StudentDialog.resx">
+      <DependentUpon>StudentDialog.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StudentsPage.resx">
+      <DependentUpon>StudentsPage.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
