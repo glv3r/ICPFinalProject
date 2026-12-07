@@ -173,6 +173,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CourseDialog.cpp" />
+    <ClCompile Include="CoursesPage.cpp" />
     <ClCompile Include="data\AppDb.cpp" />
     <ClCompile Include="data\Database.cpp" />
     <ClCompile Include="LoginForm.cpp" />
@@ -194,6 +196,12 @@
     <ClCompile Include="StudentsPage.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="CourseDialog.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="CoursesPage.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
     <ClInclude Include="data\AppDb.h" />
     <ClInclude Include="data\Database.h" />
     <ClInclude Include="LoginForm.h">
@@ -228,6 +236,12 @@
     <ClInclude Include="util\TextUtil.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="CourseDialog.resx">
+      <DependentUpon>CourseDialog.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CoursesPage.resx">
+      <DependentUpon>CoursesPage.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.h</DependentUpon>
     </EmbeddedResource>

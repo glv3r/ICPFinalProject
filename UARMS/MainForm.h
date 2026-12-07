@@ -4,6 +4,7 @@
 #include "models/ReportGenerator.h"
 #include "util/TextUtil.h"
 #include "StudentsPage.h"
+#include "CoursesPage.h"
 
 namespace UARMS {
 
@@ -277,6 +278,9 @@ namespace UARMS {
 
 		// Shows one screen in the right-hand panel.
 		void showPage(System::String^ key, System::String^ title) {
+
+			if (key->Equals("courses")) { addPage(gcnew CoursesPage()); return; }
+
 			pnlContent->Controls->Clear();
 			this->Text = "UARMS - " + title;
 
