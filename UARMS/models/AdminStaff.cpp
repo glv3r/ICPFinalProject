@@ -6,6 +6,7 @@
 #include "../data/AppDb.h"
 #include <sstream>
 #include <stdexcept>
+#include "Course.h"
 
 bool AdminStaff::findByPersonId(int personId, AdminStaff& result) {
     std::vector<Row> rows = appDb().query(
@@ -109,5 +110,50 @@ bool AdminStaff::recordPayment(int feeId, double amount) {
     if (!Fee::findById(feeId, fee))
         throw std::invalid_argument("Fee record not found.");
     fee.addPayment(amount);   // checks the amount and saves it
+    return true;
+}
+
+static void checkFacultyFields(const Faculty& f) {
+    if (f.getFirstName().empty() || f.getLastName().empty())
+        throw std::invalid_argument("First name and last name are required.");
+    if (f.getDepartmentId() <= 0)
+        throw std::invalid_argument("Choose a department.");
+    if (f.getRank().empty())
+        throw std::invalid_argument("Choose a rank.");
+}
+
+bool AdminStaff::addFaculty(Faculty& lecturer) {
+    checkFacultyFields(lecturer);
+    lecturer.insertPersonRow();
+    if (lecturer.getStaffId().empty()) lecturer.setStaffId(Faculty::generateId());
+    try {
+        lecturer.insertFacultyRow();
+    }
+    catch (...) {
+        lecturer.deletePersonRow();
+        throw;
+    }
+    // Username and first password = the staff ID
+    UserAccount::create(lecturer.getStaffId(), lecturer.getStaffId(), "FACULTY", lecturer.getPersonId());
+    return true;
+}
+
+bool AdminStaff::updateFaculty(const Faculty& lecturer) {
+    checkFacultyFields(lecturer);
+    lecturer.updatePersonRow();
+    lecturer.updateFacultyRow();
+    return true;
+}
+
+bool AdminStaff::deleteFaculty(const std::string& staffId) {
+    Faculty lecturer;
+    if (!Faculty::findById(staffId, lecturer))
+        throw std::invalid_argument("No faculty member with ID " + staffId + ".");
+    if (!Course::findByLecturer(staffId).empty())
+        throw std::invalid_argument(lecturer.getFullName() +
+            " still teaches courses. Give those courses another lecturer first.");
+    lecturer.deleteFacultyRow();
+    UserAccount::deleteForPerson(lecturer.getPersonId());
+    lecturer.deletePersonRow();
     return true;
 }

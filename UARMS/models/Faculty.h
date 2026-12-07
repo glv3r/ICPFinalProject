@@ -25,6 +25,7 @@ public:
     static std::vector<Faculty> findAll();
     static bool findById(const std::string& staffId, Faculty& result);
     static bool findByPersonId(int personId, Faculty& result);   // used after login
+    static std::string generateId();   // e.g. "FAC-0002"
 
     // Saving the "faculty" row
     void insertFacultyRow() const;

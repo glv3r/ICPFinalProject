@@ -177,6 +177,8 @@
     <ClCompile Include="CoursesPage.cpp" />
     <ClCompile Include="data\AppDb.cpp" />
     <ClCompile Include="data\Database.cpp" />
+    <ClCompile Include="FacultyDialog.cpp" />
+    <ClCompile Include="FacultyPage.cpp" />
     <ClCompile Include="LoginForm.cpp" />
     <ClCompile Include="MainForm.cpp" />
     <ClCompile Include="models\AdminStaff.cpp" />
@@ -204,6 +206,12 @@
     </ClInclude>
     <ClInclude Include="data\AppDb.h" />
     <ClInclude Include="data\Database.h" />
+    <ClInclude Include="FacultyDialog.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FacultyPage.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
     <ClInclude Include="LoginForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -241,6 +249,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CoursesPage.resx">
       <DependentUpon>CoursesPage.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacultyDialog.resx">
+      <DependentUpon>FacultyDialog.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FacultyPage.resx">
+      <DependentUpon>FacultyPage.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.h</DependentUpon>

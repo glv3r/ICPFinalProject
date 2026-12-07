@@ -4,6 +4,7 @@
 #pragma once
 #include "Person.h"
 #include "Student.h"
+#include "Faculty.h"
 
 class AdminStaff : public Person {
 public:
@@ -17,6 +18,11 @@ public:
     bool addStudent(Student& student);                 // also creates the student's login
     bool updateStudent(const Student& student);
     bool deleteStudent(const std::string& studentId);  // also deletes the student's login
+
+    // Managing faculty: same rules as students
+    bool addFaculty(Faculty& lecturer);              // also creates their login
+    bool updateFaculty(const Faculty& lecturer);
+    bool deleteFaculty(const std::string& staffId);  // refused if they still teach courses
 
     // Adds a payment to a fee record. Throws std::invalid_argument if the amount is wrong.
     bool recordPayment(int feeId, double amount);
