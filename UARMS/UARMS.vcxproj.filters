@@ -15,37 +15,70 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="MyForm.cpp">
+    <ClCompile Include="ChangePasswordPage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="data\Database.cpp">
+    <ClCompile Include="ClassListPage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="models\Person.cpp">
+    <ClCompile Include="CourseDialog.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="models\Student.cpp">
+    <ClCompile Include="CoursesPage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="data\AppDb.cpp">
+    <ClCompile Include="EnterGradesPage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="models\AdminStaff.cpp">
+    <ClCompile Include="FacultyDialog.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="models\Faculty.cpp">
+    <ClCompile Include="FacultyPage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="models\Session.cpp">
+    <ClCompile Include="FeeBalancePage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="models\UserAccount.cpp">
+    <ClCompile Include="FeePaymentsPage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GraduatingListPage.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="LoginForm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="MainForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MyForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MyGradesPage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RecordPaymentDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RegistrationPage1.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StudentDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StudentsPage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TranscriptPage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="data\AppDb.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="data\Database.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="models\AdminStaff.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="models\Course.cpp">
@@ -57,69 +90,96 @@
     <ClCompile Include="models\Enrollment.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="models\Faculty.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="models\Fee.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="models\ReportGenerator.cpp">
+    <ClCompile Include="models\Person.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="models\Programme.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="StudentDialog.cpp">
+    <ClCompile Include="models\ReportGenerator.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="StudentsPage.cpp">
+    <ClCompile Include="models\Session.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CourseDialog.cpp">
+    <ClCompile Include="models\Student.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CoursesPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="RegistrationPage1.cpp">
+    <ClCompile Include="models\UserAccount.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="MyForm.h">
+    <ClInclude Include="ChangePasswordPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="data\Database.h">
+    <ClInclude Include="ClassListPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="util\StringConvert.h">
+    <ClInclude Include="CourseDialog.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\Person.h">
+    <ClInclude Include="CoursesPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\Student.h">
+    <ClInclude Include="EnterGradesPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="data\AppDb.h">
+    <ClInclude Include="FacultyDialog.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\AdminStaff.h">
+    <ClInclude Include="FacultyPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\Faculty.h">
+    <ClInclude Include="FeeBalancePage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\Session.h">
+    <ClInclude Include="FeePaymentsPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\UserAccount.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="util\TextUtil.h">
+    <ClInclude Include="GraduatingListPage.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="LoginForm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MainForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MyForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MyGradesPage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RecordPaymentDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RegistrationPage1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StudentDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StudentsPage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TranscriptPage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="data\AppDb.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="data\Database.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="models\AdminStaff.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="models\Course.h">
@@ -131,99 +191,37 @@
     <ClInclude Include="models\Enrollment.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="models\Faculty.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="models\Fee.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\ReportGenerator.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="util\AppConfig.h">
+    <ClInclude Include="models\Person.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="models\Programme.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StudentDialog.h">
+    <ClInclude Include="models\ReportGenerator.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StudentsPage.h">
+    <ClInclude Include="models\Session.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CourseDialog.h">
+    <ClInclude Include="models\Student.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CoursesPage.h">
+    <ClInclude Include="models\UserAccount.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="RegistrationPage1.h">
+    <ClInclude Include="util\AppConfig.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="ClassListPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="ClassListPage.h">
+    <ClInclude Include="util\StringConvert.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="TranscriptPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="TranscriptPage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="EnterGradesPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="EnterGradesPage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="RecordPaymentDialog.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="RecordPaymentDialog.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClCompile Include="FeePaymentsPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="FeePaymentsPage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="GraduatingListPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="GraduatingListPage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="FeeBalancePage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="FeeBalancePage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClCompile Include="MyGradesPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="MyGradesPage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="ChangePasswordPage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClInclude Include="ChangePasswordPage.h">
+    <ClInclude Include="util\TextUtil.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

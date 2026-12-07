@@ -8,6 +8,7 @@
 #include "../util/TextUtil.h"
 #include <sstream>
 #include <stdexcept>
+#include <iomanip>
 
 // `rank` has backticks because RANK is a reserved word in newer MySQL versions.
 std::string Faculty::selectSql() {
@@ -104,4 +105,14 @@ bool Faculty::assignGrade(int enrollmentId, double score) {
     enrollment.setScore(score);   // checks 0-100 and works out the letter grade
     enrollment.saveGrade();
     return true;
+}
+
+std::string Faculty::generateId() {
+    int count = toInt(appDb().query("SELECT COUNT(*) FROM faculty")[0][0]);
+    for (int n = count + 1; ; ++n) {
+        std::ostringstream id;
+        id << "FAC-" << std::setw(4) << std::setfill('0') << n;
+        Faculty existing;
+        if (!findById(id.str(), existing)) return id.str();
+    }
 }
