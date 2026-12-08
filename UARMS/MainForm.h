@@ -5,6 +5,17 @@
 #include "util/TextUtil.h"
 #include "StudentsPage.h"
 #include "CoursesPage.h"
+#include "RegistrationPage1.h"
+#include "ClassListPage.h"
+#include "EnterGradesPage.h"
+#include "TranscriptPage.h"
+#include "GraduatingListPage.h"
+#include "FeePaymentsPage.h"
+#include "MyGradesPage.h"
+#include "FeeBalancePage.h"
+#include "ChangePasswordPage.h"
+#include "FacultyPage.h"
+#include "DepartmentsPage.h"
 
 namespace UARMS {
 
@@ -300,6 +311,18 @@ namespace UARMS {
 				addPage(gcnew StudentsPage()); 
 				return; 
 			}
+			if (key->Equals("register")) { addPage(gcnew RegistrationPage1()); return; }
+			if (key->Equals("classlist")) { addPage(gcnew ClassListPage()); return; }
+			if (key->Equals("grades")) { addPage(gcnew EnterGradesPage()); return; }
+			if (key->Equals("transcript")) { addPage(gcnew TranscriptPage()); return; }
+			if (key->Equals("mytranscript")) { addPage(gcnew TranscriptPage()); return; }   // same page: it checks the role
+			if (key->Equals("graduating")) { addPage(gcnew GraduatingListPage()); return; }
+			if (key->Equals("fees")) { addPage(gcnew FeePaymentsPage()); return; }
+			if (key->Equals("mygrades")) { addPage(gcnew MyGradesPage()); return; }
+			if (key->Equals("myfees")) { addPage(gcnew FeeBalancePage()); return; }
+			if (key->Equals("changepassword")) { addPage(gcnew ChangePasswordPage()); return; }
+			if (key->Equals("faculty")) { addPage(gcnew FacultyPage()); return; }
+			if (key->Equals("departments")) { addPage(gcnew DepartmentsPage()); return; }
 
 			Label^ soon = gcnew Label();
 			soon->Text = title + ": coming soon";

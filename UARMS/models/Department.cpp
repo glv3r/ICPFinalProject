@@ -50,13 +50,26 @@ void Department::update() const {
 }
 
 void Department::remove() const {
+    std::vector<Programme> programmes = Programme::findByDepartment(departmentId);
+
+    // Check first, so nothing is deleted if any programme still has students
+    for (const Programme& programme : programmes) {
+        if (programme.countStudents() > 0)
+            throw std::invalid_argument(name + " cannot be deleted: " + programme.getName() +
+                " still has students.");
+    }
+
+    // Composition: the department's programmes are deleted with it
+    for (const Programme& programme : programmes) {
+        programme.remove();
+    }
+
     try {
-        // programme.department_id is ON DELETE CASCADE, so its programmes go too
         appDb().execute("DELETE FROM department WHERE department_id = ?", { std::to_string(departmentId) });
     }
     catch (const std::exception& ex) {
         if (std::string(ex.what()).find("foreign key") != std::string::npos)
-            throw std::invalid_argument(name + " cannot be deleted: one of its programmes still has students or faculty.");
+            throw std::invalid_argument(name + " cannot be deleted: faculty members still belong to it.");
         throw;
     }
 }

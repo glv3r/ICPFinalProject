@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS programme (
     required_credits INT NOT NULL,
     CONSTRAINT ck_programme_credits CHECK (required_credits > 0),
     CONSTRAINT fk_programme_department FOREIGN KEY (department_id)
-        REFERENCES department (department_id)
+        REFERENCES department (department_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS person (
