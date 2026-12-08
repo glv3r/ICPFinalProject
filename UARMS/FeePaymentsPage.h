@@ -1,5 +1,6 @@
 #pragma once
 #include "RecordPaymentDialog.h"
+#include "FeeRecordDialog.h"
 #include "util/AppConfig.h"
 
 namespace UARMS {
@@ -14,6 +15,7 @@ namespace UARMS {
             InitializeComponent();
             gridFees->Anchor = static_cast<AnchorStyles>(AnchorStyles::Top | AnchorStyles::Bottom |
                 AnchorStyles::Left | AnchorStyles::Right);
+            AddFeeButtons();
         }
 
     private:
@@ -32,6 +34,61 @@ namespace UARMS {
         System::Windows::Forms::DataGridViewTextBoxColumn^ colStatus;
         int loadedSemester;
         System::String^ loadedYear;
+        System::Windows::Forms::Button^ btnNewFee;      // added in code (not in the designer)
+        System::Windows::Forms::Button^ btnDeleteFee;
+
+        // Create and delete for fee records, next to Record Payment
+        void AddFeeButtons()
+        {
+            btnNewFee = gcnew Button();
+            btnNewFee->Text = L"New Fee Record";
+            btnNewFee->Location = System::Drawing::Point(555, 9);
+            btnNewFee->Size = System::Drawing::Size(115, 26);
+            btnNewFee->UseVisualStyleBackColor = true;
+            btnNewFee->Click += gcnew EventHandler(this, &FeePaymentsPage::NewFeeClicked);
+
+            btnDeleteFee = gcnew Button();
+            btnDeleteFee->Text = L"Delete";
+            btnDeleteFee->Location = System::Drawing::Point(676, 9);
+            btnDeleteFee->Size = System::Drawing::Size(72, 26);
+            btnDeleteFee->Enabled = false;
+            btnDeleteFee->UseVisualStyleBackColor = true;
+            btnDeleteFee->Click += gcnew EventHandler(this, &FeePaymentsPage::DeleteFeeClicked);
+
+            this->Controls->Add(btnNewFee);
+            this->Controls->Add(btnDeleteFee);
+        }
+
+        void NewFeeClicked(System::Object^, System::EventArgs^)
+        {
+            FeeRecordDialog^ dialog = gcnew FeeRecordDialog();
+            if (dialog->ShowDialog(this) == System::Windows::Forms::DialogResult::OK) {
+                LoadClicked(nullptr, nullptr);
+            }
+        }
+
+        void DeleteFeeClicked(System::Object^, System::EventArgs^)
+        {
+            if (gridFees->SelectedRows->Count != 1 || gridFees->SelectedRows[0]->Tag == nullptr) {
+                return;
+            }
+            String^ student = gridFees->SelectedRows[0]->Cells[L"colStudent"]->Value->ToString();
+            if (MessageBox::Show(L"Delete the fee record for " + student + L"?", L"Delete Fee Record",
+                    MessageBoxButtons::YesNo, MessageBoxIcon::Warning, MessageBoxDefaultButton::Button2)
+                    != System::Windows::Forms::DialogResult::Yes) {
+                return;
+            }
+            try {
+                Fee fee;
+                if (Fee::findById(safe_cast<int>(gridFees->SelectedRows[0]->Tag), fee)) {
+                    fee.remove();   // refused if payments were recorded
+                }
+                LoadFees(loadedSemester, loadedYear);
+            }
+            catch (const std::exception& ex) {
+                ShowError(ex);
+            }
+        }
 
 #pragma region Windows Form Designer generated code
         void InitializeComponent(void)
@@ -200,6 +257,9 @@ namespace UARMS {
             btnRecord->Enabled = gridFees->SelectedRows->Count == 1 &&
                 gridFees->SelectedRows[0]->Tag != nullptr &&
                 Object::Equals(gridFees->SelectedRows[0]->Cells[L"colStatus"]->Value, L"Outstanding");
+            if (btnDeleteFee != nullptr) {
+                btnDeleteFee->Enabled = gridFees->SelectedRows->Count == 1 && gridFees->SelectedRows[0]->Tag != nullptr;
+            }
         }
 
         void RecordClicked(System::Object^, System::EventArgs^)

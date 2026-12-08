@@ -23,7 +23,11 @@ public:
     // Saving. Each throws std::invalid_argument with a clear message when something is wrong.
     void insert() const;    // the course and its prerequisites
     void update() const;    // the course, and replaces its prerequisites
-    // No remove(): set isActive to false and call update() (keeps old transcripts correct).
+    // Deletes a course nobody has ever enrolled in. If students have enrolled, it throws
+    // std::invalid_argument: mark the course inactive instead, so old transcripts stay correct.
+    // (The database refuses it too: enrollment.course_code is ON DELETE RESTRICT.)
+    void remove() const;
+    static bool hasEnrollments(const std::string& courseCode);
 
     // Which programmes offer this course (programme_course table)
     std::vector<int> getProgrammeIds() const;

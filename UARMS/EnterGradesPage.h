@@ -26,9 +26,21 @@ namespace UARMS {
             txtScore->Anchor = lblScore->Anchor;
             lblPreview->Anchor = lblScore->Anchor;
             btnSave->Anchor = static_cast<AnchorStyles>(AnchorStyles::Bottom | AnchorStyles::Right);
+
+            // "Clear Grade" is added in code: undoes a grade entered by mistake
+            btnClear = gcnew System::Windows::Forms::Button();
+            btnClear->Text = L"Clear Grade";
+            btnClear->Location = System::Drawing::Point(530, 423);
+            btnClear->Size = System::Drawing::Size(106, 27);
+            btnClear->Enabled = false;
+            btnClear->UseVisualStyleBackColor = true;
+            btnClear->Anchor = btnSave->Anchor;
+            btnClear->Click += gcnew System::EventHandler(this, &EnterGradesPage::ClearGrade);
+            this->Controls->Add(btnClear);
         }
 
     private:
+        System::Windows::Forms::Button^ btnClear;
         System::Windows::Forms::Label^ lblCourse;
         System::Windows::Forms::ComboBox^ cboCourse;
         System::Windows::Forms::Label^ lblStatus;
@@ -222,6 +234,9 @@ namespace UARMS {
         void StudentChanged(System::Object^ sender, System::EventArgs^ e)
         {
             txtScore->Enabled = gridGrades->SelectedRows->Count == 1;
+            if (btnClear != nullptr) btnClear->Enabled = gridGrades->SelectedRows->Count == 1 &&
+                gridGrades->SelectedRows[0]->Cells[L"colScore"]->Value != nullptr &&
+                gridGrades->SelectedRows[0]->Cells[L"colScore"]->Value->ToString()->Length > 0;
             txtScore->Clear();
             UpdatePreview(sender, e);
         }
@@ -282,6 +297,28 @@ namespace UARMS {
                 ShowSavedGrade(row, grade);
                 txtScore->Clear();
                 lblStatus->Text = L"Grade saved.";
+                btnClear->Enabled = true;
+            }
+            catch (const std::exception& ex) {
+                ShowError(ex);
+            }
+        }
+
+        void ClearGrade(System::Object^, System::EventArgs^)
+        {
+            if (gridGrades->SelectedRows->Count != 1) {
+                return;
+            }
+            DataGridViewRow^ row = gridGrades->SelectedRows[0];
+            try {
+                Faculty lecturer;
+                LoadLecturer(lecturer);
+                lecturer.removeGrade(safe_cast<int>(row->Tag));
+                row->Cells[L"colScore"]->Value = nullptr;
+                row->Cells[L"colGrade"]->Value = nullptr;
+                row->Cells[L"colPoints"]->Value = nullptr;
+                btnClear->Enabled = false;
+                lblStatus->Text = L"Grade cleared.";
             }
             catch (const std::exception& ex) {
                 ShowError(ex);

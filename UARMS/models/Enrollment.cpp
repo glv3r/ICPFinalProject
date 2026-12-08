@@ -106,3 +106,12 @@ void Enrollment::saveGrade() const {
 void Enrollment::remove() const {
     appDb().execute("DELETE FROM enrollment WHERE enrollment_id = ?", { std::to_string(enrollmentId) });
 }
+
+void Enrollment::clearGrade() {
+    appDb().execute("UPDATE enrollment SET score = NULL, letter_grade = NULL, grade_point = NULL "
+                    "WHERE enrollment_id = ?", { std::to_string(enrollmentId) });
+    graded = false;
+    score = 0.0;
+    letterGrade = "";
+    gradePoint = 0.0;
+}

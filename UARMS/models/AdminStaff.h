@@ -27,8 +27,21 @@ public:
     // Adds a payment to a fee record. Throws std::invalid_argument if the amount is wrong.
     bool recordPayment(int feeId, double amount);
 
+    // Managing admin staff. You cannot delete your own account.
+    bool addAdminStaff(AdminStaff& admin);               // also creates their login
+    bool updateAdminStaff(const AdminStaff& admin);
+    bool deleteAdminStaff(const std::string& staffId);
+
     // Loading
     static bool findByPersonId(int personId, AdminStaff& result);   // used after login
+    static std::vector<AdminStaff> findAll();
+    static bool findById(const std::string& staffId, AdminStaff& result);
+    static std::string generateId();   // e.g. "ADM-0002"
+
+    // Saving the "admin_staff" row
+    void insertAdminRow() const;
+    void updateAdminRow() const;
+    void deleteAdminRow() const;
 
     // Getters
     std::string getStaffId() const { return staffId; }
@@ -49,4 +62,6 @@ private:
     std::string hireDate;
 
     static void checkStudentFields(const Student& student);   // shared by add and update
+    static std::string selectSql();
+    static AdminStaff fromRow(const Row& row);
 };

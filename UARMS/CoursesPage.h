@@ -275,7 +275,29 @@ namespace UARMS {
 			if (dialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) loadCourses();
 		}
 #pragma endregion
+		// Added in code so the designer file stays untouched
+		void addDeleteButton() {
+			ToolStripButton^ btnDelete = gcnew ToolStripButton("Delete");
+			btnDelete->DisplayStyle = ToolStripItemDisplayStyle::Text;
+			btnDelete->Click += gcnew System::EventHandler(this, &CoursesPage::btnDelete_Click);
+			toolStrip1->Items->Insert(toolStrip1->Items->IndexOf(btnEdit) + 1, btnDelete);
+		}
+	private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
+		System::String^ code = selectedCode();
+		if (code->Length == 0) return;
+		if (MessageBox::Show("Delete course " + code + "?", "Delete Course", MessageBoxButtons::YesNo,
+			MessageBoxIcon::Warning, MessageBoxDefaultButton::Button2) != System::Windows::Forms::DialogResult::Yes) return;
+		try {
+			Course c;
+			if (Course::findById(toStd(code), c)) c.remove();   // refused if students have enrolled
+			loadCourses();
+		}
+		catch (const std::exception& ex) {
+			MessageBox::Show(toManaged(ex.what()), "Cannot delete course", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+		}
+	}
 	private: System::Void CoursesPage_Load(System::Object^ sender, System::EventArgs^ e) {
+		addDeleteButton();
 		gridCourses->Columns->Add("code", "Code");
 		gridCourses->Columns->Add("title", "Title");
 		gridCourses->Columns->Add("credits", "Credits");

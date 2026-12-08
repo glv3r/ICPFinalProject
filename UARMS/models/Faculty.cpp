@@ -116,3 +116,11 @@ std::string Faculty::generateId() {
         if (!findById(id.str(), existing)) return id.str();
     }
 }
+bool Faculty::removeGrade(int enrollmentId) {
+    Enrollment enrollment;
+    if (!Enrollment::findById(enrollmentId, enrollment))
+        throw std::invalid_argument("Enrollment record not found.");
+    checkTeaches(enrollment.getCourseCode());
+    enrollment.clearGrade();
+    return true;
+}

@@ -16,6 +16,7 @@
 #include "ChangePasswordPage.h"
 #include "FacultyPage.h"
 #include "DepartmentsPage.h"
+#include "AdminStaffPage.h"
 
 namespace UARMS {
 
@@ -261,6 +262,7 @@ namespace UARMS {
 				TreeNode^ records = tvNav->Nodes->Add("Records");
 				records->Nodes->Add("students", "Students");
 				records->Nodes->Add("faculty", "Faculty");
+				records->Nodes->Add("adminstaff", "Admin Staff");
 				records->Nodes->Add("departments", "Departments and Programmes");
 				records->Nodes->Add("courses", "Courses");
 				TreeNode^ finance = tvNav->Nodes->Add("Finance");
@@ -290,8 +292,6 @@ namespace UARMS {
 		// Shows one screen in the right-hand panel.
 		void showPage(System::String^ key, System::String^ title) {
 
-			if (key->Equals("courses")) { addPage(gcnew CoursesPage()); return; }
-
 			pnlContent->Controls->Clear();
 			this->Text = "UARMS - " + title;
 
@@ -300,17 +300,13 @@ namespace UARMS {
 				return;
 			}
 
-			if (key->Equals("transcript")) {
-				ReportGenerator reports;
-				MessageBox::Show(toManaged("Adwoa's CGPA: " + formatNumber(reports.computeCGPA("90412029"), 2) +
-					"\nKwame can register for CS 222? " + Student().checkCanRegister("CS 222")));
-			}
 
 			// Finished screens get plugged in here, one line each, e.g.:
 			if (key->Equals("students")) { 
 				addPage(gcnew StudentsPage()); 
 				return; 
 			}
+			if (key->Equals("courses")) { addPage(gcnew CoursesPage()); return; }
 			if (key->Equals("register")) { addPage(gcnew RegistrationPage1()); return; }
 			if (key->Equals("classlist")) { addPage(gcnew ClassListPage()); return; }
 			if (key->Equals("grades")) { addPage(gcnew EnterGradesPage()); return; }
@@ -323,12 +319,60 @@ namespace UARMS {
 			if (key->Equals("changepassword")) { addPage(gcnew ChangePasswordPage()); return; }
 			if (key->Equals("faculty")) { addPage(gcnew FacultyPage()); return; }
 			if (key->Equals("departments")) { addPage(gcnew DepartmentsPage()); return; }
+			if (key->Equals("adminstaff")) { addPage(gcnew AdminStaffPage()); return; }
 
 			Label^ soon = gcnew Label();
 			soon->Text = title + ": coming soon";
 			soon->AutoSize = true;
 			soon->Location = System::Drawing::Point(16, 16);
 			pnlContent->Controls->Add(soon);
+		}
+
+		// Toolbar under the menu bar. Same for every role: the shortcuts each role uses most.
+		void buildToolbar() {
+			ToolStrip^ tools = gcnew ToolStrip();
+			tools->GripStyle = ToolStripGripStyle::Hidden;
+			std::string role = Session::current().getRole();
+			if (role == "ADMIN") {
+				addTool(tools, "students", "Students");
+				addTool(tools, "courses", "Courses");
+				addTool(tools, "fees", "Fee Payments");
+				addTool(tools, "transcript", "Transcripts");
+			}
+			else if (role == "FACULTY") {
+				addTool(tools, "classlist", "Class Lists");
+				addTool(tools, "grades", "Enter Grades");
+			}
+			else {
+				addTool(tools, "register", "Register Courses");
+				addTool(tools, "mytranscript", "Transcript");
+			}
+			tools->Items->Add(gcnew ToolStripSeparator());
+			addTool(tools, "profile", "My Profile");
+			addTool(tools, "changepassword", "Change Password");
+			tools->Items->Add(gcnew ToolStripSeparator());
+			ToolStripButton^ signOut = gcnew ToolStripButton("Sign Out");
+			signOut->Click += gcnew System::EventHandler(this, &MainForm::signOutToolStripMenuItem_Click);
+			tools->Items->Add(signOut);
+
+			this->Controls->Add(tools);
+			// Docking order: menu on top, then this toolbar, then the rest
+			this->Controls->SetChildIndex(tools, this->Controls->GetChildIndex(menuMain));
+		}
+
+		void addTool(ToolStrip^ tools, System::String^ key, System::String^ text) {
+			ToolStripButton^ button = gcnew ToolStripButton(text);
+			button->Tag = key;
+			button->Click += gcnew System::EventHandler(this, &MainForm::toolClicked);
+			tools->Items->Add(button);
+		}
+
+		void toolClicked(System::Object^ sender, System::EventArgs^ e) {
+			ToolStripButton^ button = safe_cast<ToolStripButton^>(sender);
+			try { showPage(safe_cast<System::String^>(button->Tag), button->Text); }
+			catch (const std::exception& ex) {
+				MessageBox::Show(toManaged(ex.what()), "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
 		}
 
 		void addPage(Control^ page) {
@@ -354,6 +398,7 @@ namespace UARMS {
 			lblUser->Text = toManaged("Signed in as " + person->getFullName() + " (" + person->getRole() + ")");
 			lblConnection->Text = "Connected to localhost/uarms";
 			buildMenu();
+			buildToolbar();
 		}
 		catch (const std::exception& ex) {
 			MessageBox::Show(toManaged(ex.what()), "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);

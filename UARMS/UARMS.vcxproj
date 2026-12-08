@@ -177,7 +177,9 @@
     <ClCompile Include="CoursesPage.cpp" />
     <ClCompile Include="data\AppDb.cpp" />
     <ClCompile Include="data\Database.cpp" />
+    <ClCompile Include="AdminStaffPage.cpp" />
     <ClCompile Include="DepartmentsPage.cpp" />
+    <ClCompile Include="FeeRecordDialog.cpp" />
     <ClCompile Include="FacultyDialog.cpp" />
     <ClCompile Include="FacultyPage.cpp" />
     <ClCompile Include="LoginForm.cpp" />
@@ -208,7 +210,9 @@
     </ClInclude>
     <ClInclude Include="data\AppDb.h" />
     <ClInclude Include="data\Database.h" />
+    <ClInclude Include="AdminStaffPage.h" />
     <ClInclude Include="DepartmentsPage.h" />
+    <ClInclude Include="FeeRecordDialog.h" />
     <ClInclude Include="FacultyDialog.h">
       <FileType>CppForm</FileType>
     </ClInclude>

@@ -60,7 +60,25 @@ void Fee::addPayment(double amount) {
                     { formatNumber(amountPaid, 2), std::to_string(feeId) });
 }
 
+bool Fee::exists(const std::string& student, int sem, const std::string& year) {
+    return !appDb().query("SELECT 1 FROM fee WHERE student_id = ? AND semester = ? AND academic_year = ?",
+                          { student, std::to_string(sem), year }).empty();
+}
+
+void Fee::remove() const {
+    if (amountPaid > 0.005)
+        throw std::invalid_argument("This fee record cannot be deleted because payments have been recorded on it.");
+    appDb().execute("DELETE FROM fee WHERE fee_id = ?", { std::to_string(feeId) });
+}
+
 void Fee::insert() {
+    if (studentId.empty())
+        throw std::invalid_argument("Choose a student.");
+    if (amountDue <= 0.0)
+        throw std::invalid_argument("The amount due must be more than 0.");
+    if (exists(studentId, semester, academicYear))
+        throw std::invalid_argument("Student " + studentId + " already has a fee record for Semester " +
+                                    std::to_string(semester) + ", " + academicYear + ".");
     appDb().execute(
         "INSERT INTO fee (student_id, semester, academic_year, amount_due, amount_paid) VALUES (?, ?, ?, ?, 0)",
         { studentId, std::to_string(semester), academicYear, formatNumber(amountDue, 2) });

@@ -20,6 +20,7 @@ public:
     // Saves a score (0-100) and its letter grade. Only for courses this lecturer teaches.
     // Throws std::invalid_argument with the reason when not allowed.
     bool assignGrade(int enrollmentId, double score);
+    bool removeGrade(int enrollmentId);   // clears a grade entered by mistake (own courses only)
 
     // Loading
     static std::vector<Faculty> findAll();

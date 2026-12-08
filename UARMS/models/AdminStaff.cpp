@@ -6,7 +6,9 @@
 #include "../data/AppDb.h"
 #include <sstream>
 #include <stdexcept>
+#include <iomanip>
 #include "Course.h"
+#include "../util/TextUtil.h"
 
 bool AdminStaff::findByPersonId(int personId, AdminStaff& result) {
     std::vector<Row> rows = appDb().query(
@@ -155,5 +157,107 @@ bool AdminStaff::deleteFaculty(const std::string& staffId) {
     lecturer.deleteFacultyRow();
     UserAccount::deleteForPerson(lecturer.getPersonId());
     lecturer.deletePersonRow();
+    return true;
+}
+
+// ---------------- Managing admin staff ----------------
+
+std::string AdminStaff::selectSql() {
+    return "SELECT " + personColumns() + ", a.staff_id, a.position, a.office, "
+           "DATE_FORMAT(a.hire_date, '%Y-%m-%d') "
+           "FROM admin_staff a JOIN person p ON p.person_id = a.person_id ";
+}
+
+AdminStaff AdminStaff::fromRow(const Row& row) {
+    AdminStaff a;
+    a.loadPersonColumns(row);   // columns 0-8
+    a.staffId  = row[9];
+    a.position = row[10];
+    a.office   = row[11];
+    a.hireDate = row[12];
+    return a;
+}
+
+std::vector<AdminStaff> AdminStaff::findAll() {
+    std::vector<AdminStaff> list;
+    for (const Row& row : appDb().query(selectSql() + "ORDER BY p.last_name, p.first_name")) {
+        list.push_back(fromRow(row));
+    }
+    return list;
+}
+
+bool AdminStaff::findById(const std::string& id, AdminStaff& result) {
+    std::vector<Row> rows = appDb().query(selectSql() + "WHERE a.staff_id = ?", { id });
+    if (rows.empty()) return false;
+    result = fromRow(rows[0]);
+    return true;
+}
+
+std::string AdminStaff::generateId() {
+    int count = toInt(appDb().query("SELECT COUNT(*) FROM admin_staff")[0][0]);
+    for (int n = count + 1; ; ++n) {
+        std::ostringstream id;
+        id << "ADM-" << std::setw(4) << std::setfill('0') << n;
+        AdminStaff existing;
+        if (!findById(id.str(), existing)) return id.str();
+    }
+}
+
+void AdminStaff::insertAdminRow() const {
+    appDb().execute(
+        "INSERT INTO admin_staff (staff_id, person_id, position, office, hire_date) "
+        "VALUES (?, ?, ?, ?, NULLIF(?, ''))",
+        { staffId, std::to_string(personId), position, office, hireDate });
+}
+
+void AdminStaff::updateAdminRow() const {
+    appDb().execute(
+        "UPDATE admin_staff SET position = ?, office = ?, hire_date = NULLIF(?, '') WHERE staff_id = ?",
+        { position, office, hireDate, staffId });
+}
+
+void AdminStaff::deleteAdminRow() const {
+    appDb().execute("DELETE FROM admin_staff WHERE staff_id = ?", { staffId });
+}
+
+static void checkAdminFields(const AdminStaff& a) {
+    if (a.getFirstName().empty() || a.getLastName().empty())
+        throw std::invalid_argument("First name and last name are required.");
+    if (a.getPosition().empty())
+        throw std::invalid_argument("Position is required.");
+}
+
+bool AdminStaff::addAdminStaff(AdminStaff& admin) {
+    checkAdminFields(admin);
+    admin.insertPersonRow();
+    if (admin.getStaffId().empty()) admin.setStaffId(generateId());
+    try {
+        admin.insertAdminRow();
+    }
+    catch (...) {
+        admin.deletePersonRow();
+        throw;
+    }
+    // Username and first password = the staff ID
+    UserAccount::create(admin.getStaffId(), admin.getStaffId(), "ADMIN", admin.getPersonId());
+    return true;
+}
+
+bool AdminStaff::updateAdminStaff(const AdminStaff& admin) {
+    checkAdminFields(admin);
+    admin.updatePersonRow();
+    admin.updateAdminRow();
+    return true;
+}
+
+bool AdminStaff::deleteAdminStaff(const std::string& id) {
+    if (id == staffId)
+        throw std::invalid_argument("You cannot delete your own account while you are signed in with it.");
+    AdminStaff admin;
+    if (!findById(id, admin))
+        throw std::invalid_argument("No admin staff member with ID " + id + ".");
+    admin.deleteAdminRow();
+    UserAccount::deleteForPerson(admin.getPersonId());
+    admin.deletePersonRow();
     return true;
 }

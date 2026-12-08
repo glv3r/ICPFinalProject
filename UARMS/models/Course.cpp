@@ -121,3 +121,18 @@ void Course::setProgrammes(const std::vector<int>& programmeIds) const {
                         { std::to_string(id), courseCode });
     }
 }
+
+bool Course::hasEnrollments(const std::string& code) {
+    return !appDb().query("SELECT 1 FROM enrollment WHERE course_code = ? LIMIT 1", { code }).empty();
+}
+
+void Course::remove() const {
+    if (hasEnrollments(courseCode)) {
+        throw std::invalid_argument(courseCode + " cannot be deleted because students have enrolled in it.\n\n"
+                                    "Mark it inactive instead, so their transcripts stay correct.");
+    }
+    appDb().execute("DELETE FROM programme_course WHERE course_code = ?", { courseCode });
+    appDb().execute("DELETE FROM course_prerequisite WHERE course_code = ? OR prerequisite_code = ?",
+                    { courseCode, courseCode });
+    appDb().execute("DELETE FROM course WHERE course_code = ?", { courseCode });
+}

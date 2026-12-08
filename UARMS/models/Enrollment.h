@@ -33,6 +33,7 @@ public:
     // Saving
     void insert();             // stores the new enrollmentId in this object
     void saveGrade() const;    // writes score, letterGrade and gradePoint
+    void clearGrade();         // back to "not graded yet" (all three set to NULL)
     void remove() const;
 
     // Getters

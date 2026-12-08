@@ -23,7 +23,9 @@ public:
     static double totalBalanceForStudent(const std::string& studentId);      // all semesters together
 
     // Saving
-    void insert();   // stores the new feeId in this object
+    void insert();          // stores the new feeId in this object; throws std::invalid_argument if invalid
+    void remove() const;    // refused once any payment has been recorded
+    static bool exists(const std::string& studentId, int semester, const std::string& academicYear);
 
     // Getters
     int getFeeId() const { return feeId; }

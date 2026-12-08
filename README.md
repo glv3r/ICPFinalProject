@@ -9,8 +9,9 @@ and produces transcripts and the graduating list.
 
 1. **Start the database.** Open the XAMPP Control Panel and click **Start** next to **MySQL**.
    Only one MySQL can run at a time: stop any other MySQL service first.
-2. **Create the database.** Open phpMyAdmin (XAMPP > MySQL > Admin) > **SQL** tab, and run the
-   database script included in this submission. It creates the `uarms` database, its tables and sample data.
+2. **Create the database.** Open phpMyAdmin (XAMPP > MySQL > Admin) > **SQL** tab. Run
+   `SchoolRecords.sql` (creates the `uarms` database and its tables), then `SampleData.sql`
+   (fills it with the test accounts, courses, grades and fees below).
 3. **Open the project.** Open `UARMS.slnx` in Visual Studio 2022 or later, with the
    "Desktop development with C++" workload and "C++/CLI support" installed.
    `mysql.data.dll` (MySQL Connector/NET, as used in the Week 11 lab) is in the project folder
@@ -27,7 +28,7 @@ The connection settings (localhost, user `root`, no password, database `uarms`) 
 | Faculty | `FAC-0142` | `faculty123` |
 | Student | `64212027` | `64212027` |
 
-New students and lecturers added in the app get their ID as both username and first password.
+New students, lecturers and admin staff added in the app get their ID as both username and first password.
 
 ## How the code is organised
 
